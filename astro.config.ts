@@ -1,13 +1,14 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-import { defineConfig, fontProviders } from 'astro/config';
+import { defineConfig } from 'astro/config';
 
 import { unified } from '@astrojs/markdown-remark';
 
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
+import react from '@astrojs/react';
 import partytown from '@astrojs/partytown';
 import icon from 'astro-icon';
 import compress from 'astro-compress';
@@ -33,22 +34,11 @@ export default defineConfig({
     defaultStrategy: 'viewport',
   },
 
-  // Native Fonts API: self-hosts + subsets + preloads Inter and generates
-  // metric-adjusted fallbacks. Injected via <Font /> in Layout.astro and
-  // consumed through the `--font-inter` CSS variable in CustomStyles.astro.
-  fonts: [
-    {
-      provider: fontProviders.fontsource(),
-      name: 'Inter',
-      cssVariable: '--font-inter',
-      weights: ['100 900'],
-      styles: ['normal'],
-      subsets: ['latin'],
-      fallbacks: ['sans-serif'],
-    },
-  ],
+  // 字体通过 npm 的 @fontsource 包自托管（见 Layout.astro 的 import），
+  // 不依赖构建时联网拉取字体，构建更可靠。
 
   integrations: [
+    react(),
     sitemap(),
     mdx(),
     icon({
@@ -82,11 +72,9 @@ export default defineConfig({
       // silently drops every one of those blocks — the site then renders as if
       // all `md:`/`lg:` classes were missing. lightningcss parses it correctly.
       CSS: { csso: false, lightningcss: { minify: true } },
-      HTML: {
-        'html-minifier-terser': {
-          removeAttributeQuotes: false,
-        },
-      },
+      // 关闭 HTML 重排：压缩会改写空白节点，导致 React 岛水合文本不一致（React #418）。
+      // CSS / JS 压缩保留，HTML 的 gzip/brotli 交给托管平台即可。
+      HTML: false,
       Image: false,
       JavaScript: true,
       SVG: false,

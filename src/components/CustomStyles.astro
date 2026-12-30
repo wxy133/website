@@ -1,48 +1,56 @@
 ---
-// Font family is provided by Astro's native Fonts API (see `fonts` in
-// astro.config.ts and <Font /> in Layout.astro), exposed as `--font-inter`.
-// To switch typefaces, change the `fonts` entry and repoint `--aw-font-*` below.
+// 字体由 Astro Fonts API 自托管（见 astro.config.ts 的 fonts），
+// 通过 CSS 变量 --font-space-grotesk / --font-instrument-serif / --font-jetbrains-mono 暴露。
+// 配色与站点级设计变量集中在这里，浅色 / 深色各一套。
 ---
 
 <style is:inline>
   :root {
-    --aw-font-sans: var(--font-inter);
-    --aw-font-serif: var(--font-inter);
-    --aw-font-heading: var(--font-inter);
+    --aw-font-sans:
+      'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'PingFang SC',
+      'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    --aw-font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+    --aw-font-heading: var(--aw-font-sans);
+    --aw-font-mono:
+      'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
-    --aw-color-primary: rgb(1 97 239);
-    --aw-color-secondary: rgb(1 84 207);
-    --aw-color-accent: rgb(109 40 217);
+    color-scheme: light;
+    --aw-color-primary: #5148d9;
+    --aw-color-secondary: #7467dd;
+    --aw-color-accent: #5148d9;
+    --aw-color-text-heading: #22294e;
+    --aw-color-text-default: #353b5d;
+    --aw-color-text-muted: #636986;
+    --aw-color-bg-page: #fcfbfa;
+    --aw-color-bg-page-dark: #182349;
 
-    --aw-color-text-heading: rgb(0 0 0);
-    --aw-color-text-default: rgb(16 16 16);
-    --aw-color-text-muted: rgb(16 16 16 / 66%);
-    --aw-color-bg-page: rgb(255 255 255);
-
-    --aw-color-bg-page-dark: rgb(8 9 10);
-
-    ::selection {
-      background-color: lavender;
-    }
+    --site-surface: #fff;
+    --site-surface-2: #f0f1fc;
+    --site-border: rgb(58 60 125 / 15%);
+    --site-accent: var(--aw-color-accent);
+    --site-highlight: var(--aw-color-accent);
+    --site-accent-ink: #fff;
+    --site-violet: #8c6eef;
+    --site-sky: #74acff;
+    --site-rose: #ffab97;
+    --site-shadow: rgb(73 65 158 / 16%);
+    --site-scrim: rgb(29 34 75 / 45%);
   }
 
   .dark {
-    --aw-font-sans: var(--font-inter);
-    --aw-font-serif: var(--font-inter);
-    --aw-font-heading: var(--font-inter);
-
-    --aw-color-primary: rgb(1 97 239);
-    --aw-color-secondary: rgb(1 84 207);
-    --aw-color-accent: rgb(109 40 217);
-
-    --aw-color-text-heading: rgb(247, 248, 248);
-    --aw-color-text-default: rgb(229 236 246);
-    --aw-color-text-muted: rgb(229 236 246 / 66%);
-    --aw-color-bg-page: rgb(8 9 10);
-
-    ::selection {
-      background-color: black;
-      color: snow;
-    }
+    color-scheme: dark;
+    --aw-color-primary: #bcb6ff;
+    --aw-color-secondary: #abcaff;
+    --aw-color-accent: #bcb6ff;
+    --aw-color-text-heading: #f5f6ff;
+    --aw-color-text-default: #e0e5fd;
+    --aw-color-text-muted: #b5bee2;
+    --aw-color-bg-page: var(--aw-color-bg-page-dark);
+    --site-surface: #24325e;
+    --site-surface-2: #1e2b54;
+    --site-border: rgb(195 209 255 / 19%);
+    --site-accent-ink: #202449;
+    --site-shadow: rgb(11 17 65 / 32%);
+    --site-scrim: rgb(15 20 54 / 60%);
   }
 </style>

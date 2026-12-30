@@ -1,0 +1,38 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import SiteHeader from '~/components/site/SiteHeader.astro';
+import SiteFooter from '~/components/site/SiteFooter.astro';
+import CommandPalette from '~/components/site/CommandPalette';
+import GlobalMotion from '~/components/site/GlobalMotion';
+import { site, projects, notes, sections } from '~/data/site';
+import { getHomePermalink } from '~/utils/permalinks';
+import type { MetaData } from '~/types';
+
+export interface Props {
+  metadata?: MetaData;
+}
+
+const { metadata } = Astro.props;
+
+const home = getHomePermalink();
+const onHome = Astro.url.pathname === home;
+const commandProjects = onHome ? projects.map(({ id, title, category }) => ({ id, title, category })) : [];
+const commandNotes = onHome ? notes.map(({ id, title, category }) => ({ id, title, category })) : [];
+---
+
+<Layout metadata={metadata}>
+  <SiteHeader />
+  <main id="top" class="relative flex-1">
+    <slot />
+  </main>
+  <SiteFooter />
+  <CommandPalette
+    client:load
+    sections={sections}
+    home={home}
+    projects={commandProjects}
+    notes={commandNotes}
+    email={site.email}
+  />
+  <GlobalMotion client:idle />
+</Layout>

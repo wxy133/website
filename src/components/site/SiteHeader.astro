@@ -1,0 +1,205 @@
+---
+import { site, sections } from '~/data/site';
+import { getHomePermalink } from '~/utils/permalinks';
+
+const base = Astro.url.pathname === getHomePermalink() ? '' : getHomePermalink();
+---
+
+<header id="site-header" class="header-shell fixed inset-x-0 top-0 z-50">
+  <div class="site-container flex items-center justify-between gap-3">
+    <a href={`${base}#top`} class="brand group inline-flex items-center gap-2.5" aria-label={`${site.owner} 首页`}>
+      <svg class="brand-star" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 1v30M3 8l26 16M29 8 3 24" stroke="currentColor" stroke-width="4"></path>
+      </svg>
+      <span class="font-heading font-bold uppercase">{site.owner}</span>
+    </a>
+
+    <nav aria-label="主导航" class="hidden items-center gap-2 md:flex lg:gap-5">
+      {
+        sections
+          .filter(({ id }) => id !== 'contact')
+          .map(({ id, label }) => (
+            <a href={`${base}#${id}`} class="nav-link" data-nav-link={id}>
+              {label}
+            </a>
+          ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2 md:gap-3">
+      <button
+        type="button"
+        class="cmd-trigger"
+        data-open-command
+        aria-label="打开快速导航"
+        title="快速导航 (Ctrl / ⌘ + K)"
+      >
+        <svg
+          class="hidden md:block"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path>
+        </svg>
+        <kbd class="hidden md:block">⌘ K</kbd>
+        <svg
+          class="md:hidden"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          aria-hidden="true"><path d="M3 8h18M3 16h18"></path></svg
+        >
+      </button>
+
+      <button type="button" id="theme-toggle" class="icon-btn" aria-label="切换深浅色主题" title="切换主题">
+        <svg
+          class="theme-sun h-[18px] w-[18px]"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+          ></path>
+        </svg>
+        <svg
+          class="theme-moon h-[18px] w-[18px]"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+        </svg>
+      </button>
+
+      <a
+        href={`${base}#contact`}
+        class="header-contact hidden md:inline-flex items-center gap-2"
+        data-nav-link="contact"
+      >
+        {sections.find(({ id }) => id === 'contact')?.label}
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"></path></svg
+        >
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+
+  // 命令面板同时用作移动端导航
+  document.addEventListener('click', (e) => {
+    const trigger = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-open-command]');
+    if (!trigger) return;
+    window.dispatchEvent(new CustomEvent('site:open-command'));
+  });
+
+  // 主题切换（带圆形扩散的 View Transition）
+  const applyTheme = (dark: boolean) => {
+    root.classList.toggle('dark', dark);
+    localStorage.theme = dark ? 'dark' : 'light';
+    document.dispatchEvent(new Event('aw:theme-change'));
+  };
+
+  const toggleTheme = (x = window.innerWidth / 2, y = window.innerHeight / 2) => {
+    const dark = !root.classList.contains('dark');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
+
+    if (doc.startViewTransition && !reduce) {
+      const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      const transition = doc.startViewTransition(() => applyTheme(dark));
+      transition.ready
+        .then(() => {
+          root
+            .animate(
+              { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+              {
+                duration: 620,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                pseudoElement: '::view-transition-new(root)',
+              }
+            )
+            .finished.catch(() => {});
+        })
+        .catch(() => {});
+    } else {
+      applyTheme(dark);
+    }
+  };
+
+  window.addEventListener('site:toggle-theme', () => toggleTheme());
+
+  // The header node is replaced by ClientRouter on a return from the 404 page.
+  document.addEventListener('astro:page-load', () => {
+    // 头部滚动状态
+    const shell = document.querySelector<HTMLElement>('.header-shell');
+    const shortcut = shell?.querySelector('kbd');
+    if (shortcut && !/Mac|iPhone|iPad/.test(navigator.userAgent)) shortcut.textContent = 'Ctrl K';
+    const onScroll = () => shell?.classList.toggle('is-scrolled', window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    document.getElementById('theme-toggle')?.addEventListener('click', (e) => {
+      const ev = e as MouseEvent;
+      toggleTheme(ev.clientX, ev.clientY);
+    });
+    // 滚动高亮当前区块
+    const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
+    const spyTargets = navLinks
+      .map((a) => document.getElementById(a.dataset.navLink!))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.id;
+          navLinks.forEach((a) => {
+            const active = a.dataset.navLink === id;
+            a.classList.toggle('is-active', active);
+            if (active) a.setAttribute('aria-current', 'location');
+            else a.removeAttribute('aria-current');
+          });
+        });
+      },
+      { rootMargin: '-38% 0px -55% 0px', threshold: 0 }
+    );
+    spyTargets.forEach((el) => spy.observe(el));
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        window.removeEventListener('scroll', onScroll);
+        spy.disconnect();
+      },
+      { once: true }
+    );
+  });
+</script>

@@ -4,6 +4,9 @@
 
 /* shadcn/ui-compatible tokens derived from the --aw-* variables. */
 @import './shadcn.css';
+@import './portfolio.css';
+@import './objects.css';
+@import './pocket.css';
 
 @variant dark (&:where(.dark, .dark *));
 
@@ -23,6 +26,7 @@
     'Segoe UI Symbol', 'Noto Color Emoji';
   --font-serif: var(--aw-font-serif, ui-serif), ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
   --font-heading: var(--aw-font-heading, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--aw-font-mono, ui-monospace), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --animate-fade: fadeInUp 0.5s both;
 
@@ -149,4 +153,1021 @@
 .dark .astro-code span {
   color: var(--shiki-dark) !important;
   background-color: var(--shiki-dark-bg) !important;
+}
+
+/* ==========================================================================
+   ASTER 站点样式
+   ========================================================================== */
+
+/* ---------- 基础 ---------- */
+html {
+  scrollbar-gutter: stable;
+  --ease-aster: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(#hero) {
+    scroll-behavior: smooth;
+  }
+}
+#contact {
+  scroll-margin-top: 88px;
+}
+html.modal-open {
+  overflow: hidden;
+}
+::selection {
+  background: var(--site-accent);
+  color: var(--site-accent-ink);
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: color-mix(in srgb, var(--aw-color-text-default) 20%, transparent);
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--aw-color-text-default) 36%, transparent);
+}
+
+/* Lenis 平滑滚动 */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* 主题切换圆形扩散（配合 SiteHeader.astro 的 View Transition） */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* ---------- 布局工具类 ---------- */
+.site-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px) {
+  .site-container {
+    padding-inline: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .site-container {
+    padding-inline: 2.5rem;
+  }
+}
+.section-pad {
+  padding-block: 5rem;
+}
+@media (min-width: 768px) {
+  .section-pad {
+    padding-block: 7rem;
+  }
+}
+@media (min-width: 1024px) {
+  .section-pad {
+    padding-block: 7rem;
+  }
+}
+.hairline {
+  border-color: var(--site-border);
+}
+.surface {
+  background-color: var(--site-surface);
+}
+.eyebrow {
+  font-family: var(--aw-font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--aw-color-text-muted);
+}
+.serif-italic {
+  font-family: var(--aw-font-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- 按钮 ---------- */
+.btn-solid,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.8rem 1.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    filter 0.3s ease;
+}
+.btn-solid {
+  background: var(--site-accent);
+  color: var(--site-accent-ink);
+  box-shadow: 0 12px 30px -12px color-mix(in srgb, var(--site-accent) 48%, transparent);
+}
+.btn-solid:hover {
+  filter: brightness(1.06);
+}
+.btn-ghost {
+  border: 1px solid var(--site-border);
+  background: transparent;
+  color: var(--aw-color-text-default);
+}
+.btn-ghost:hover {
+  border-color: color-mix(in srgb, var(--aw-color-text-default) 35%, transparent);
+  background: color-mix(in srgb, var(--aw-color-text-default) 4%, transparent);
+} /* ---------- 头部 ---------- */
+.header-shell {
+  color: var(--aw-color-text-heading);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.35s,
+    border-color 0.35s;
+}
+.header-shell .site-container {
+  height: 92px;
+  transition: height 0.4s var(--ease-aster);
+}
+.header-shell.is-scrolled {
+  background: color-mix(in srgb, var(--aw-color-bg-page) 82%, transparent);
+  backdrop-filter: blur(22px) saturate(140%);
+  border-color: var(--site-border);
+}
+.header-shell.is-scrolled .site-container {
+  height: 72px;
+}
+.brand {
+  font-size: 23px;
+  line-height: 1;
+  letter-spacing: 0.065em;
+}
+.brand-star {
+  width: 30px;
+  height: 30px;
+  color: var(--site-highlight);
+  transition: transform 0.72s var(--ease-aster);
+}
+.brand:hover .brand-star {
+  transform: rotate(180deg);
+}
+@media (min-width: 768px) and (max-width: 935px) {
+  .header-shell .site-container {
+    padding-inline: 1.25rem;
+  }
+  .header-shell .nav-link {
+    padding-inline: 0.38rem;
+  }
+  .header-shell .nav-link::after {
+    inset-inline: 0.38rem;
+  }
+  .header-shell .cmd-trigger kbd {
+    display: none;
+  }
+}
+.nav-link {
+  white-space: nowrap;
+  position: relative;
+  padding: 0.65rem 0.75rem;
+  font-size: 14px;
+  color: color-mix(in srgb, currentColor 76%, transparent);
+  transition: color 0.25s;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0.8rem 1px;
+  height: 2px;
+  background: var(--site-highlight);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.42s var(--ease-aster);
+}
+.nav-link:is(:hover, :focus-visible, .is-active) {
+  color: var(--aw-color-text-heading);
+}
+.nav-link:is(:hover, :focus-visible, .is-active)::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.cmd-trigger,
+.icon-btn,
+.sculpture-tools button,
+.header-contact {
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 21%, transparent);
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    color 0.25s,
+    scale 0.3s var(--ease-aster);
+}
+.cmd-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-inline: 13px;
+}
+.cmd-trigger kbd {
+  font: 11px var(--aw-font-mono);
+  letter-spacing: -0.03em;
+}
+.icon-btn,
+.sculpture-tools button {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+}
+.header-contact {
+  white-space: nowrap;
+  padding-inline: 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--site-accent-ink);
+  background: var(--site-accent);
+  border-color: transparent;
+}
+.icon-btn .theme-sun,
+.dark .icon-btn .theme-moon {
+  display: none;
+}
+.dark .icon-btn .theme-sun {
+  display: block;
+}
+:is(.icon-btn, .sculpture-tools button, .header-contact, .hero-actions a) svg {
+  transition: transform 0.55s var(--ease-aster);
+}
+.header-shell .icon-btn:hover svg {
+  transform: rotate(65deg);
+}
+.header-contact:hover svg {
+  transform: translate(2px, -2px);
+}
+:is(.icon-btn, .cmd-trigger, .sculpture-tools button, .header-contact):hover {
+  border-color: var(--site-accent);
+  background: var(--site-accent);
+  color: var(--site-accent-ink);
+}
+:is(.icon-btn, .cmd-trigger, .header-contact, .sculpture-tools button, .btn-solid, .btn-ghost, .filter-chip):active {
+  scale: 0.94;
+}
+:is(.header-shell, .hero) :focus-visible {
+  outline: 2px solid var(--site-highlight);
+  outline-offset: 5px;
+}
+
+/* ---------- 互动首屏 ---------- */
+.hero {
+  color: var(--aw-color-text-heading);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 51% 49%;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  min-height: 100svh;
+  padding-top: 94px;
+}
+.hero-copy {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 2;
+  padding-block: 3rem;
+}
+.signal {
+  position: relative;
+  margin-left: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--site-highlight);
+}
+.signal::before,
+.signal::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: inherit;
+  background: inherit;
+  opacity: 0.14;
+}
+.signal::after {
+  animation: signal 2.5s ease-out infinite;
+}
+@keyframes signal {
+  from {
+    opacity: 0.65;
+    transform: scale(0.5);
+  }
+  80%,
+  to {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+.hero-title {
+  margin: 0 0 1.85rem -0.045em;
+  font-size: clamp(3rem, 5.25vw, 74px);
+  line-height: 1.19;
+  letter-spacing: -0.017em;
+}
+.title-line {
+  display: block;
+  overflow: clip;
+  white-space: nowrap;
+  padding: 0 0 0.11em;
+  margin-bottom: -0.11em;
+}
+.title-line > span {
+  display: inline-block;
+  animation: title-in 0.95s 0.08s var(--ease-aster) backwards;
+}
+.title-line + .title-line > span {
+  animation-delay: 0.18s;
+}
+.signature-line {
+  font: italic 400 2.16em/1.13 var(--aw-font-serif);
+  letter-spacing: -0.03em;
+  color: var(--site-highlight);
+  padding-inline: 0.09em;
+  margin-left: -0.09em;
+}
+.title-line em {
+  position: relative;
+}
+.title-line svg {
+  position: absolute;
+  width: 100%;
+  height: 0.12em;
+  left: 0;
+  bottom: 0.025em;
+  stroke-dasharray: 1;
+  animation: draw 0.75s 0.76s var(--ease-aster) backwards;
+}
+@keyframes title-in {
+  from {
+    opacity: 0;
+    transform: translateY(110%) rotate(3deg);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.hero-bio {
+  font-size: clamp(15px, 1.3vw, 18px);
+  line-height: 1.85;
+  color: color-mix(in srgb, currentColor 70%, transparent);
+  letter-spacing: 0.01em;
+}
+.hero-actions {
+  margin-top: 2.2rem;
+}
+.hero-actions a {
+  min-height: 50px;
+  gap: 0.8rem;
+  padding-inline: 1.65rem;
+  font-size: 15px;
+}
+.hero-actions .btn-ghost {
+  border-color: color-mix(in srgb, currentColor 24%, transparent);
+  color: var(--aw-color-text-heading);
+  background: transparent;
+}
+.hero-actions .btn-ghost:hover {
+  background: var(--site-border);
+  border-color: currentColor;
+}
+.hero-actions .btn-ghost:hover svg {
+  transform: rotate(-15deg) scale(1.14);
+}
+.hero-actions .btn-solid:hover svg {
+  transform: translateY(3px);
+}
+.hero-in {
+  animation: hero-up 0.82s var(--ease-aster) backwards;
+}
+.hero-in.d3 {
+  animation-delay: 0.32s;
+}
+.hero-in.d4 {
+  animation-delay: 0.43s;
+}
+.hero-in.d5 {
+  animation-delay: 0.58s;
+}
+@keyframes hero-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* An oversized square around the mesh leaves room for rotation on short screens. */
+.hero-visual {
+  grid-area: 1 / 2;
+  position: relative;
+  width: min(119%, max(360px, 100svh - 192px));
+  aspect-ratio: 1;
+  justify-self: center;
+  animation: form-in 1.35s var(--ease-aster) backwards;
+}
+@keyframes form-in {
+  from {
+    opacity: 0;
+    transform: scale(0.84) rotate(-13deg);
+  }
+}
+.hero-visual::before {
+  content: '';
+  position: absolute;
+  inset: -36%;
+  background:
+    radial-gradient(closest-side at 44% 55%, color-mix(in srgb, var(--site-violet) 21%, transparent), transparent),
+    radial-gradient(closest-side at 68% 38%, color-mix(in srgb, var(--site-sky) 20%, transparent), transparent);
+  pointer-events: none;
+}
+.sculpture {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.65s var(--ease-aster);
+}
+.sculpture:active {
+  cursor: grabbing;
+  scale: 0.95;
+}
+.sculpture :is(img, canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.sculpture img {
+  transform: rotate(var(--turn, 0rad));
+}
+.starfield {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='521' height='457' viewBox='0 0 521 457' fill='%23bbc8ff'%3E%3Ccircle cx='83' cy='100' r='1.25'/%3E%3Ccircle cx='358' cy='290' r='.9'/%3E%3Ccircle cx='237' cy='98' r='.7'/%3E%3Ccircle cx='43' cy='364' r='.8'/%3E%3Ccircle cx='428' cy='11' r='.75'/%3E%3Ccircle cx='468' cy='359' r='1.3'/%3E%3Ccircle cx='179' cy='229' r='.6'/%3E%3Ccircle cx='33' cy='419' r='1.1'/%3E%3Ccircle cx='403' cy='205' r='.75'/%3E%3Ccircle cx='203' cy='439' r='.85'/%3E%3Cpath d='M301 391h8m-4-4v8M456 118h6m-3-3v6' stroke='%23c7ccff'/%3E%3C/svg%3E");
+  opacity: 0.57;
+  mask-image: radial-gradient(ellipse at 78% 47%, black 12%, transparent 73%);
+}
+.orbit {
+  position: absolute;
+  width: 114%;
+  height: 48%;
+  top: 26%;
+  left: -7%;
+  transform: rotate(-31deg);
+  border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.orbit span,
+.orbit::after {
+  position: absolute;
+  content: '';
+  offset-path: ellipse(50% 50% at 50% 50%);
+  background: var(--site-highlight);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--site-highlight);
+  animation: orbit 16s linear infinite;
+}
+.orbit::after {
+  animation-delay: -8s;
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  box-shadow: 0 0 9px currentColor;
+}
+@keyframes orbit {
+  to {
+    offset-distance: 100%;
+  }
+}
+[data-paused='true'] .orbit span,
+[data-paused='true'] .orbit::after {
+  animation-play-state: paused;
+}
+
+/* ---------- 首屏操作 ---------- */
+.hero-scroll,
+.sculpture-tools {
+  grid-area: 2 / 1 / 3 / -1;
+  display: flex;
+  align-items: center;
+  height: 96px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  border-top: 1px solid var(--site-border);
+}
+.hero-scroll {
+  justify-self: start;
+  position: relative;
+  z-index: 1;
+  gap: 13px;
+  font: 11px var(--aw-font-mono);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--aw-color-text-muted);
+  border-color: transparent;
+  transition: color 0.3s;
+}
+.hero-scroll:hover {
+  color: var(--aw-color-text-heading);
+}
+.scroll-mouse {
+  display: flex;
+  justify-content: center;
+  width: 17px;
+  height: 25px;
+  border-radius: 10px;
+  border: 1.5px solid currentColor;
+}
+.scroll-mouse::after {
+  content: '';
+  width: 2px;
+  height: 6px;
+  border-radius: 2px;
+  margin-top: 4px;
+  background: var(--site-highlight);
+  animation: wheel 1.9s infinite;
+}
+@keyframes wheel {
+  0% {
+    opacity: 0;
+  }
+  26% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.sculpture-tools {
+  justify-content: end;
+  gap: 0.55rem;
+  position: relative;
+}
+.sculpture-hint {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--aw-color-text-muted);
+  margin-right: 1rem;
+  padding-right: 1.5rem;
+  border-right: 1px solid var(--site-border);
+}
+.form-name {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font: 12px var(--aw-font-mono);
+  color: var(--aw-color-text-muted);
+  margin-right: 0.8rem;
+}
+.form-name span {
+  font: 14px var(--aw-font-sans);
+  color: var(--aw-color-text-heading);
+  letter-spacing: 0.08em;
+  margin-right: 0.75rem;
+  animation: hero-up 0.38s var(--ease-aster);
+}
+.form-name b {
+  color: var(--site-highlight);
+  font-weight: 500;
+}
+.sculpture-tools .pause-form {
+  border-color: transparent;
+}
+.sculpture-tools button:nth-of-type(1):hover svg {
+  transform: translateX(-2px);
+}
+.sculpture-tools button:nth-of-type(2):hover svg {
+  transform: translateX(2px);
+}
+
+@media (min-width: 768px) and (max-height: 800px) {
+  .header-shell .site-container {
+    height: 76px;
+  }
+  .hero-grid {
+    padding-top: 78px;
+  }
+  .hero-visual {
+    width: min(119%, max(360px, 100svh - 162px));
+  }
+  .hero-copy {
+    padding-block: 1.5rem;
+  }
+  .hero-scroll,
+  .sculpture-tools {
+    height: 80px;
+  }
+}
+@media (max-width: 767px) {
+  .header-shell .site-container,
+  .header-shell.is-scrolled .site-container {
+    height: 68px;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .brand-star {
+    width: 25px;
+    height: 25px;
+  }
+  .cmd-trigger {
+    width: 38px;
+    justify-content: center;
+    padding: 0;
+    order: 2;
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    padding-top: 68px;
+  }
+  .hero-copy {
+    padding-block: clamp(1.5rem, 4svh, 3rem) 0.5rem;
+  }
+  .hero-title {
+    margin-block: 0 1.15rem;
+    font-size: min(11.5vw, 4rem);
+  }
+  .hero-bio {
+    font-size: clamp(13px, 3.65vw, 16px);
+  }
+  .hero-actions {
+    margin-top: 1.35rem;
+  }
+  .hero-actions a {
+    min-height: 45px;
+    font-size: 14px;
+    padding-inline: 1.18rem;
+    gap: 0.6rem;
+  }
+  .hero-visual {
+    grid-area: 2 / 1;
+    width: min(100%, 43svh, max(15.25rem, 100svh - 20.5rem - 44vw));
+    min-width: min(100%, 15.25rem);
+  }
+  .hero-scroll {
+    display: none;
+  }
+  .sculpture-tools {
+    grid-area: 3 / 1;
+    height: 72px;
+    gap: 8px;
+  }
+  .sculpture-hint {
+    position: absolute;
+    font-size: 10px;
+    padding: 0;
+    border: 0;
+    left: 0;
+    bottom: 12px;
+  }
+  .sculpture-hint svg {
+    display: none;
+  }
+  .form-name {
+    margin: 0 auto 16px 0;
+    font-size: 11px;
+  }
+  .form-name span {
+    font-size: 13px;
+    margin-right: 0;
+  }
+  .sculpture-tools button {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* ---------- 作品 ---------- */
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--site-border);
+  padding: 0.5rem 0.95rem;
+  font-size: 0.82rem;
+  color: var(--aw-color-text-muted);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+.filter-chip:hover {
+  color: var(--aw-color-text-heading);
+  border-color: color-mix(in srgb, var(--aw-color-text-heading) 30%, transparent);
+}
+.filter-chip.is-active {
+  background: var(--site-accent);
+  border-color: var(--site-accent);
+  color: var(--site-accent-ink);
+}
+.filter-count {
+  font-family: var(--aw-font-mono), monospace;
+  font-size: 10px;
+  opacity: 0.8;
+}
+.work-card {
+  transition:
+    transform 0.65s var(--ease-aster),
+    box-shadow 0.45s,
+    border-color 0.3s;
+}
+.project-art {
+  transition: transform 0.75s var(--ease-aster);
+}
+.work-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.32s;
+  background: radial-gradient(
+    360px circle at calc(50% + var(--dx, 0) * 100%) calc(50% + var(--dy, 0) * 100%),
+    rgb(255 255 255 / 17%),
+    transparent 65%
+  );
+}
+.work-card:is(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--aw-color-text-heading) 24%, transparent);
+  color: var(--site-accent);
+}
+.work-card:is(:hover, :focus-visible) .work-arrow {
+  color: var(--site-accent-ink);
+  border-color: var(--site-accent);
+  background-color: var(--site-accent);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .work-grid .work-card:hover {
+    transform: perspective(1250px) translateY(-5px) rotateX(calc(var(--dy, 0) * -7deg))
+      rotateY(calc(var(--dx, 0) * 8deg));
+    transition-duration: 0.32s;
+  }
+  .work-grid .work-card:hover .work-cover::after {
+    opacity: 1;
+  }
+  .work-grid .project-art svg > g {
+    transition: translate 0.55s var(--ease-aster);
+  }
+  .work-grid .work-card:hover .project-art svg > g {
+    translate: calc(var(--dx, 0) * 10px) calc(var(--dy, 0) * 12px);
+  }
+  .work-grid .work-card:hover .project-art {
+    transform: scale(1.06) translate(calc(var(--dx, 0) * -4%), calc(var(--dy, 0) * -4%));
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .work-grid .work-card {
+      animation: card-entry linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%;
+    }
+    @keyframes card-entry {
+      from {
+        translate: 0 32px;
+      }
+      to {
+        translate: 0 0;
+      }
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-copied {
+    position: relative;
+    animation: copy-pop 0.42s var(--ease-aster);
+  }
+  .is-copied::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--site-accent);
+    border-radius: inherit;
+    pointer-events: none;
+    animation: copy-ring 0.64s var(--ease-aster) both;
+  }
+  @keyframes copy-pop {
+    from {
+      scale: 0.92;
+    }
+    45% {
+      scale: 1.08;
+    }
+  }
+  @keyframes copy-ring {
+    to {
+      inset: -12px;
+      opacity: 0;
+    }
+  }
+  .is-copied svg {
+    animation: check-in 0.4s var(--ease-aster);
+  }
+  @keyframes check-in {
+    from {
+      transform: scale(0.4) rotate(-45deg);
+    }
+  }
+}
+
+/* ---------- 全局浮层：进度条 / 光斑 / Toast ---------- */
+.scroll-progress {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 130;
+  height: 2px;
+  pointer-events: none;
+}
+.scroll-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--site-violet), var(--site-sky) 50%, var(--site-accent));
+}
+.cursor-glow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  width: 440px;
+  height: 440px;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  mix-blend-mode: normal;
+  will-change: transform;
+  background: radial-gradient(circle, color-mix(in srgb, var(--site-violet) 11%, transparent) 0%, transparent 62%);
+}
+.cursor-glow.is-active {
+  opacity: 0.6;
+}
+@media (pointer: coarse) {
+  .cursor-glow {
+    display: none;
+  }
+}
+.site-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 2rem;
+  z-index: 140;
+  max-width: calc(100vw - 2rem);
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--site-border);
+  background: var(--site-surface);
+  color: var(--aw-color-text-default);
+  font-size: 0.82rem;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  box-shadow: 0 18px 40px -20px var(--site-shadow);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.site-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- 命令面板 ---------- */
+.cmd-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: calc(100% - 1rem);
+  margin-inline: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.8rem;
+  text-align: left;
+  color: var(--aw-color-text-default);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.cmd-item:hover,
+.cmd-item.is-active {
+  background: color-mix(in srgb, var(--aw-color-text-default) 6%, transparent);
+}
+.cmd-item.is-active .cmd-icon {
+  background: var(--site-accent);
+  border-color: var(--site-accent);
+  color: var(--site-accent-ink);
+}
+.cmd-icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--site-border);
+  color: var(--aw-color-text-muted);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+/* ---------- 减少动态效果 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .sculpture-tools .pause-form,
+  .cursor-glow {
+    display: none;
+  }
+  .header-shell,
+  .header-shell *,
+  .hero *,
+  .work-card,
+  .work-arrow,
+  .work-cover,
+  [data-magnetic] {
+    transition: none;
+  }
+  .brand:hover .brand-star,
+  .icon-btn:hover svg,
+  .hero-actions a:hover svg {
+    transform: none;
+    translate: none;
+  }
+  .work-arrow {
+    rotate: none;
+  }
+  .sculpture:active {
+    scale: 1;
+  }
+  .hero-in {
+    opacity: 1;
+    animation: none;
+  }
+  .title-line > span,
+  .title-line svg,
+  .hero-visual,
+  .signal::after,
+  .orbit span,
+  .orbit::after,
+  .form-name span,
+  .scroll-mouse::after {
+    animation: none;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

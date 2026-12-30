@@ -1,24 +1,15 @@
 ---
-import Layout from '~/layouts/Layout.astro';
+import SiteLayout from '~/layouts/SiteLayout.astro';
 import { getHomePermalink } from '~/utils/permalinks';
-
-const title = `Error 404`;
 ---
 
-<Layout metadata={{ title }}>
-  <section class="flex items-center h-full p-16">
-    <div class="container flex flex-col items-center justify-center px-5 mx-auto my-8">
-      <div class="max-w-md text-center">
-        <h2 class="mb-8 font-bold text-9xl">
-          <span class="sr-only">Error</span>
-          <span class="text-primary">404</span>
-        </h2>
-        <p class="text-3xl font-semibold md:text-3xl">Sorry, we couldn't find this page.</p>
-        <p class="mt-4 mb-8 text-lg text-muted dark:text-slate-400">
-          But don't worry, you can find plenty of other things on our homepage.
-        </p>
-        <a rel="noopener noreferrer" href={getHomePermalink()} class="btn ml-4">Back to homepage</a>
-      </div>
-    </div>
+<SiteLayout metadata={{ title: '404 — 页面走丢了', ignoreTitleTemplate: true }}>
+  <section class="site-container flex min-h-[82vh] flex-col items-center justify-center pt-28 text-center">
+    <div class="eyebrow">Error 404</div>
+    <h1 class="mt-5 font-heading text-7xl font-semibold tracking-[-0.05em] md:text-9xl">
+      404<span class="serif-italic text-[var(--site-accent)]">.</span>
+    </h1>
+    <p class="mt-5 max-w-[36ch] text-muted">这个页面好像走丢了。回到首页，继续逛逛。</p>
+    <a href={getHomePermalink()} class="btn-solid mt-8">回到首页 <span aria-hidden="true">↗</span></a>
   </section>
-</Layout>
+</SiteLayout>

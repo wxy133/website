@@ -1,0 +1,12 @@
+---
+import { site } from '~/data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="site-container flex items-center justify-between gap-4 py-7 text-xs text-muted">
+    <span>© {year} {site.owner}<span class="hidden sm:inline"> · 谢谢你来逛逛。</span></span>
+    <a href="#top" class="back-top">回到顶部 <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>

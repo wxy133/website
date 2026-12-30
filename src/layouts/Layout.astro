@@ -1,7 +1,11 @@
 ---
 import '~/assets/styles/tailwind.css';
 
-import { Font } from 'astro:assets';
+// 自托管字体（打包进站点，构建时不联网）
+import '@fontsource-variable/space-grotesk';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/jetbrains-mono';
 
 import { I18N } from 'astrowind:config';
 
@@ -32,14 +36,11 @@ const { language, textDirection } = I18N;
   <head>
     <CommonMeta />
     <Favicons />
-    <Font cssVariable="--font-inter" preload />
     <CustomStyles />
     <ApplyColorMode />
     <Metadata {...metadata} />
     <SiteVerification />
     <Analytics />
-
-    <link rel="preconnect" href="https://images.unsplash.com" />
 
     <!-- Comment the line below to disable View Transitions -->
     <ClientRouter fallback="swap" />
