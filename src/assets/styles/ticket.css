@@ -1,0 +1,372 @@
+/* The whole machine scales in ticket-studio units; the foil itself always has the same drawing resolution. */
+.ticket-studio {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  aspect-ratio: 1/1.15;
+  width: min(100%, 492px);
+  margin: auto;
+  scroll-margin-top: 98px;
+  border-radius: 28px;
+  color: #f5f3ff;
+  background: radial-gradient(ellipse at 49% 37%, #434166 0%, #252440 56%, #17182e 100%);
+  box-shadow:
+    0 18px 40px -15px #17123d4d,
+    inset 0 0 0 1px #fff2;
+  user-select: none;
+}
+.ticket-studio::before,
+.paper-slip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url('../images/slip.webp') 0 0/120px;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+}
+.ticket-printer {
+  position: absolute;
+  top: 5.5cqw;
+  left: 8%;
+  width: 84%;
+  height: 20cqw;
+  border-radius: 4.5cqw 4.5cqw 2cqw 2cqw;
+  background:
+    linear-gradient(90deg, #19192c 0%, transparent 3% 94%, #0e10208a 100%),
+    linear-gradient(#39394d, #565868 11%, #373848 32%, #222332 86%, #141523);
+  box-shadow:
+    0 0 0 0.35cqw #171727,
+    0 0 0 0.55cqw #ffffff40,
+    0 2cqw 4cqw #0909168c,
+    inset 0 0.8cqw 1cqw #9192a755,
+    inset 0 -0.6cqw 0.6cqw #090a18bb;
+}
+.ticket-printer::before {
+  content: '';
+  position: absolute;
+  inset: auto 9% -1px;
+  height: 4.7cqw;
+  border-radius: 1.3cqw 1.3cqw 0 0;
+  background: linear-gradient(#0c0c14, #090914 44%, #252739 60%, #0b0b14);
+  box-shadow:
+    0 -0.55cqw 0.55cqw #0008,
+    0 -0.9cqw 0.45cqw #9595a344;
+}
+.ticket-printer span {
+  display: flex;
+  align-items: center;
+  gap: 1.5cqw;
+  position: absolute;
+  left: 8%;
+  top: 36%;
+  font: 600 2.35cqw var(--aw-font-mono);
+  letter-spacing: 0.13em;
+  color: #ececf4b8;
+  text-shadow: 0 0.4cqw 0.1cqw #111221;
+}
+.ticket-printer i {
+  color: #fff7;
+  font-style: normal;
+}
+.ticket-printer button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  right: 5%;
+  top: 19%;
+  height: 51%;
+  aspect-ratio: 0.88;
+  background: linear-gradient(125deg, #d1cfd8, #808498 46%, #cbcbd9);
+  border-radius: 14%;
+  color: #292836;
+  box-shadow:
+    inset 0 0.4cqw 0.2cqw #fffa,
+    0 0.7cqw 0.1cqw #515262,
+    0 0.8cqw 0.7cqw 0.65cqw #151622;
+}
+.ticket-printer button:active {
+  transform: translateY(0.65cqw);
+  box-shadow: 0 0.2cqw 0.5cqw 0.6cqw #10101b;
+}
+.ready-led {
+  position: absolute;
+  right: 21%;
+  top: 42%;
+  width: 1.35cqw;
+  aspect-ratio: 1;
+  background: #76cfff;
+  border-radius: 50%;
+  box-shadow:
+    0 0 1.6cqw 0.36cqw #51c8ff,
+    0 0 0 0.42cqw #131733;
+}
+.printer-mouth {
+  position: absolute;
+  inset: 22.6cqw 0 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.slip-shadow {
+  width: 63%;
+  margin: auto;
+  filter: drop-shadow(1cqw 4cqw 3cqw #0707128c);
+  pointer-events: auto;
+}
+.paper-slip {
+  position: relative;
+  padding: 5.6cqw 5.2cqw 5.1cqw;
+  color: #282430;
+  text-align: left;
+  font: 500 2.6cqw var(--aw-font-sans);
+  background: linear-gradient(#807969, #f8f1df 6%, #efe8d4 53%, #e0d8c3 98%);
+  mask:
+    radial-gradient(circle at top, transparent 0.56cqw, black 0.74cqw) top / 5% 51% repeat-x,
+    radial-gradient(circle at bottom, transparent 0.56cqw, black 0.74cqw) bottom / 5% 51% repeat-x;
+}
+.paper-slip::before {
+  mix-blend-mode: multiply;
+  opacity: 0.49;
+}
+.receipt-line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.3cqw;
+}
+.receipt-line b {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75cqw;
+  font-size: 3.8cqw;
+  letter-spacing: -0.05em;
+}
+.receipt-line i {
+  font: italic 2.7cqw var(--aw-font-serif);
+  letter-spacing: 0.1em;
+}
+.receipt-line:last-child i {
+  font: 500 1.55cqw var(--aw-font-mono);
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+.receipt-edition {
+  display: block;
+  width: fit-content;
+  font: italic 2.55cqw var(--aw-font-serif);
+  border-bottom: 1px solid;
+  padding-bottom: 0.25cqw;
+  letter-spacing: 0.14em;
+  margin-top: 3.6cqw;
+}
+.paper-slip strong {
+  display: block;
+  font-size: 3.5cqw;
+  font-weight: 650;
+  letter-spacing: 0.015em;
+  margin-top: 1.2cqw;
+}
+.scratch-area {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 3.2cqw 0;
+  aspect-ratio: 600/258;
+  border-radius: 1.6cqw;
+  background: #c9bfab66;
+  box-shadow:
+    inset 0 0.65cqw 1cqw #281e2024,
+    0 1px #fff9;
+}
+.scratch-area > span {
+  max-width: 88%;
+  text-align: center;
+  text-wrap: balance;
+  font-weight: 700;
+  font-size: 3.7cqw;
+  line-height: 1.45;
+  text-shadow: 0 1px #fff9;
+  color: #383046;
+}
+#contact .coin-surface {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: none;
+  --cx: 93%;
+  --cy: 29%;
+  transition: opacity 0.35s;
+}
+.coin-surface canvas:not([data-ready]) {
+  background: linear-gradient(115deg, #b0b0b1, #f1f1ee 45%, #aaa);
+}
+.coin-surface canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 1.6cqw;
+  box-shadow:
+    inset 0 0 0.5cqw #39363770,
+    0 1px 0.2cqw #fff8;
+}
+.scratch-coin {
+  position: absolute;
+  left: var(--cx);
+  top: var(--cy);
+  pointer-events: none;
+  width: 22%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transform: translate(-40%, -55%) rotate(-34deg) scaleY(0.48);
+  box-shadow:
+    0 0.98cqw 0 #989393,
+    0 1.36cqw 0 #dad5c9,
+    0 2.4cqw 1.4cqw #17132177;
+  background: repeating-conic-gradient(#888 0 1deg, #eee 1deg 4deg);
+  color: #797780;
+}
+.scratch-coin::before {
+  position: absolute;
+  inset: 6%;
+  content: '';
+  border-radius: 50%;
+  background: linear-gradient(125deg, #8d8b8c, #fffcf3, #bdb9bb 68%, #dbd9d9);
+  border: 1px solid #80797b;
+}
+.scratch-coin svg {
+  z-index: 1;
+}
+.coin-surface:active .scratch-coin {
+  transform: translate(-37%, -62%) rotate(-38deg) scaleY(0.35);
+}
+.coin-surface:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+.ticket-barcode {
+  height: 5.6cqw;
+  width: 65%;
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 0.34cqw,
+    transparent 0.34cqw 0.63cqw,
+    currentColor 0.63cqw 0.85cqw,
+    transparent 0.85cqw 1.28cqw,
+    currentColor 1.28cqw 2cqw,
+    transparent 2cqw 2.25cqw,
+    currentColor 2.25cqw 2.55cqw,
+    transparent 2.55cqw 3.18cqw
+  );
+}
+.shavings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+.ticket-help,
+.ticket-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+.ticket-help {
+  bottom: max(16.5cqw, calc(46px + 4.4cqw));
+  font-size: clamp(12px, 2.75cqw, 14px);
+  color: #d6d5ed;
+  letter-spacing: 0.04em;
+}
+
+.ticket-controls {
+  bottom: 4.4cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5cqw;
+  font-size: clamp(12px, 2.8cqw, 15px);
+}
+.ticket-controls :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1cqw;
+  padding: 0 3.3cqw;
+  min-height: max(38px, 8.2cqw);
+  border-radius: 8cqw;
+  border: 1px solid #ffffff4a;
+  transition: background 0.25s;
+}
+.ticket-controls a,
+.ticket-controls button:hover {
+  background: #f6f4ff;
+  color: #292442;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ticket-studio:not(.is-printing) .slip-shadow {
+    visibility: hidden;
+  }
+  .is-printing .slip-shadow {
+    animation: feed-paper 1.18s cubic-bezier(0.3, 0, 0.4, 1) both;
+  }
+  .is-printing .ticket-controls {
+    animation: show-receipt 0.42s 0.85s backwards;
+  }
+  .coin-surface:not(:hover, :active)::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    border-radius: inherit;
+    background: linear-gradient(112deg, transparent 42%, #fff9 49%, transparent 55%) 100% 0 / 320% 100% no-repeat;
+    animation: foil-gloss 4s 1.2s 2;
+    pointer-events: none;
+  }
+  @keyframes feed-paper {
+    0% {
+      transform: translateY(-103%);
+    }
+    26% {
+      transform: translateY(-72%);
+    }
+    34% {
+      transform: translateY(-72%);
+    }
+    63% {
+      transform: translateY(-36%);
+    }
+    69% {
+      transform: translateY(-36%);
+    }
+    94% {
+      transform: translateY(0.2%);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+  @keyframes foil-gloss {
+    0% {
+      background-position: 100% 0;
+    }
+    50%,
+    100% {
+      background-position: 0 0;
+    }
+  }
+  @keyframes show-receipt {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coin-surface {
+    transition: none;
+  }
+}

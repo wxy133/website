@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
-import { Copy, Disc3, Hash, Layers, Mail, Search, Sparkles, SunMoon, X, type LucideIcon } from 'lucide-react';
+import { Copy, Disc3, Hash, Layers, Mail, Search, Sparkles, Stamp, SunMoon, X, type LucideIcon } from 'lucide-react';
 import { copyText } from '~/utils/clipboard';
 
 interface Entry {
@@ -17,7 +17,7 @@ interface Props {
   email: string;
 }
 
-type IconName = 'hash' | 'layers' | 'sparkles' | 'mail' | 'copy' | 'sun' | 'disc';
+type IconName = 'hash' | 'layers' | 'sparkles' | 'mail' | 'copy' | 'sun' | 'disc' | 'stamp';
 
 interface CmdItem {
   id: string;
@@ -36,6 +36,7 @@ const ICONS: Record<IconName, LucideIcon> = {
   copy: Copy,
   sun: SunMoon,
   disc: Disc3,
+  stamp: Stamp,
 };
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -102,6 +103,7 @@ export default function CommandPalette({ sections, home, projects, notes, email 
       work: 'layers',
       notes: 'sparkles',
       records: 'disc',
+      stamps: 'stamp',
       contact: 'mail',
     };
     const jumps: CmdItem[] = sections.map(({ id, label, hint, keywords }) => ({

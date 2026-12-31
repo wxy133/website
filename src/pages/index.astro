@@ -7,7 +7,10 @@ import HeroCanvas from '~/components/site/HeroCanvas';
 import WorkGallery from '~/components/site/WorkGallery';
 import NowRack from '~/components/site/NowRack';
 import NoteDeck from '~/components/site/NoteDeck';
-import { site, projects, notes, nowList, editions } from '~/data/site';
+import { HeroStamp, StampAlbum } from '~/components/site/StampAlbum';
+import PocketFriends from '~/components/site/PocketFriends';
+import LetterTicket from '~/components/site/LetterTicket';
+import { site, projects, notes, nowList, editions, letterTopics } from '~/data/site';
 ---
 
 <SiteLayout metadata={{ ignoreTitleTemplate: true }}>
@@ -15,24 +18,27 @@ import { site, projects, notes, nowList, editions } from '~/data/site';
     <div class="starfield absolute inset-0 pointer-events-none" aria-hidden="true"></div>
     <div class="hero-grid site-container relative">
       <div class="hero-copy">
-        <h1 class="hero-title font-heading font-semibold">
-          <span class="title-line"><span>你好，我是</span></span>
-          <span class="title-line signature-line"
-            ><span
-              ><em
-                >{site.owner}<svg viewBox="0 0 280 16" preserveAspectRatio="none" fill="none" aria-hidden="true">
-                  <path
-                    d="M3 13Q132 -4 277 8Q221 8 197 13"
-                    pathLength="1"
-                    stroke="currentColor"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="3.5"></path>
-                </svg></em
-              >.</span
-            ></span
-          >
-        </h1>
+        <div class="hero-heading">
+          <h1 class="hero-title font-heading font-semibold">
+            <span class="title-line"><span>你好，我是</span></span>
+            <span class="title-line signature-line"
+              ><span
+                ><em
+                  >{site.owner}<svg viewBox="0 0 280 16" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                    <path
+                      d="M3 13Q132 -4 277 8Q221 8 197 13"
+                      pathLength="1"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="3.5"></path>
+                  </svg></em
+                >.</span
+              ></span
+            >
+          </h1>
+          <HeroStamp client:load />
+        </div>
         <p class="hero-bio hero-in d3">{site.intro.map((line) => <span class="block">{line}</span>)}</p>
         <div class="hero-actions hero-in d4 flex items-center gap-3 sm:gap-4">
           <a href="#about" data-magnetic class="btn-solid"
@@ -40,6 +46,9 @@ import { site, projects, notes, nowList, editions } from '~/data/site';
           >
           <a href="#pack" data-magnetic class="btn-ghost"
             ><Icon name="tabler:cards" width={19} height={19} aria-hidden="true" />拆个卡包</a
+          >
+          <a href="#scratch" class="scratch-link"
+            ><Icon name="tabler:ticket" width={19} height={19} aria-hidden="true" />刮刮乐</a
           >
         </div>
       </div>
@@ -57,9 +66,7 @@ import { site, projects, notes, nowList, editions } from '~/data/site';
         <div class="section-id">01 <span></span> About me</div>
         <h2>屏幕之外的我</h2>
         {site.about.map((paragraph) => <p>{paragraph}</p>)}
-        <div class="sign-off serif-italic" aria-hidden="true">
-          {site.owner}<Icon name="tabler:asterisk" width={20} height={20} />
-        </div>
+        <PocketFriends client:visible />
       </div>
       <aside id="rack" data-reveal>
         <NowRack client:visible items={nowList} owner={site.owner} />
@@ -107,10 +114,23 @@ import { site, projects, notes, nowList, editions } from '~/data/site';
     </div>
   </section>
 
+  <section id="stamps" class="section-pad">
+    <div class="site-container" data-reveal>
+      <div class="section-heading">
+        <div>
+          <div class="section-id">05 <span></span> Field post</div>
+          <h2>散步集邮册</h2>
+        </div>
+        <p>把路上舍不得忘的小事，画成一枚枚邮票。<br class="hidden md:block" />挑一张喜欢的，贴在首页。</p>
+      </div>
+      <StampAlbum client:visible />
+    </div>
+  </section>
+
   <section id="contact" class="relative isolate overflow-clip">
     <div class="site-container contact-layout">
       <div class="contact-copy" data-reveal>
-        <div class="section-id">05 <span></span> Letters</div>
+        <div class="section-id">06 <span></span> Letters</div>
         <h2>写信给我吧<span>。</span></h2>
         <p>{site.invitation}</p>
         <div class="contact-actions">
@@ -130,17 +150,7 @@ import { site, projects, notes, nowList, editions } from '~/data/site';
           </button>
         </div>
       </div>
-      <div class="contact-visual" aria-hidden="true">
-        <span class="orbit"><span></span></span>
-        <img
-          src={getAsset('sculptures/bloom.webp')}
-          width="1080"
-          height="1080"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
+      <LetterTicket client:visible={{ rootMargin: '150px' }} email={site.email} topics={letterTopics} />
       {
         site.socials.length > 0 && (
           <div class="contact-links">

@@ -7,11 +7,12 @@
 ## 已实现的功能
 
 - **首页**：可拖动、暂停和切换的 WebGL 雕塑（流光结、液态环、潮汐花），无 WebGL 时使用 `public/sculptures/` 中的本地静帧。
-- **关于我**：拖动旋转挂架，翻看十张近况挂单。点击正中的挂单可打开对应作品、随记或站内区块。
+- **关于我**：拖动旋转挂架，翻看十张近况挂单。点击正中的挂单可打开对应作品、随记或站内区块。四个会变形的小伙伴也能带你直达各个区块。
 - **小作品**：可开合的扇形文件夹，封面与列表联动，支持网格、列表、分类筛选。详情展示创作想法，交互作品可直接跳转体验。
 - **随手记**：点标题阅读，或横划撕开卡包，等像素重组成卡片后点击翻面。支持阅读、重抽和本机收藏。旧的 `#prompts` 锚点会定位到这里。
 - **唱片架**：拖动光盘可观察反光，点击或横划可翻面。唱片盒支持滑动切换、开合和键盘方向键。七张概念封套各有一段文字，不播放音频。
-- **写信**：邮件链接、一键复制邮箱和可选的个人社交链接。
+- **散步集邮册**：点选手绘邮票阅读散步手记，也可以用方向键翻看。选「贴到首页」后，当前浏览器会记住这枚邮票。
+- **写信**：在小票机上刮开银色涂层，抽一个写信话题，或直接按回车揭晓。邮件链接会带上话题，不会自动发送邮件。
 - **快速导航**：`⌘K` / `Ctrl+K` / `/` 打开，搜索并跳转区块、打开作品或随记、切换主题、复制邮箱。手机菜单共用此面板。
 - **全局动效**：Lenis 平滑滚动、GSAP ScrollTrigger 滚动渐入和首屏视差、磁吸按钮、跟随光斑、顶部阅读进度条，适配 `prefers-reduced-motion`。
 - **主题切换**：默认暖白与蓝紫，夜间为藏蓝，带圆形扩散的 View Transition 过渡，状态存入 `localStorage`。
@@ -44,8 +45,10 @@ npm run check    # astro check + eslint + prettier
 | ----------------------------------------- | -------------------------------------------------------------------------- |
 | 署名、联系方式、自我介绍、近况与导航      | `src/data/site.ts` 的 `site` / `nowList` / `sections`                      |
 | 作品标题、分类、封面、创作想法及体验入口  | `src/data/site.ts` 的 `projects`                                           |
-| 随记、邮票和正文                          | `src/data/site.ts` 的 `notes`；`id` 用于收藏和近况链接，避免重复或随意修改 |
+| 随记、邮戳和正文                          | `src/data/site.ts` 的 `notes`；`id` 用于收藏和近况链接，避免重复或随意修改 |
 | 唱片标题、类型、封面配色和听感            | `src/data/site.ts` 的 `editions`                                           |
+| 集邮册文字与插图                          | `src/data/stamps.ts`、`src/assets/images/walks/`                           |
+| 刮刮乐话题                                | `src/data/site.ts` 的 `letterTopics`                                       |
 | 模块标题及布局                            | `src/pages/index.astro`                                                    |
 | 配色、字体、站点级 CSS 变量               | `src/components/CustomStyles.astro`、`src/assets/styles/tailwind.css`      |
 | 默认主题（深色/浅色）、站点名、SEO 默认值 | `src/config.yaml`                                                          |
@@ -61,7 +64,7 @@ src/
 │   ├── Layout.astro             # HTML 外壳、字体、ClientRouter
 │   └── SiteLayout.astro         # 站点布局：头部/主体/页脚 + 命令面板 + 全局动效
 ├── pages/
-│   ├── index.astro              # 单页首页（Hero / About / Work / Notes / Records / Contact）
+│   ├── index.astro              # 单页首页（Hero / About / Work / Notes / Records / Stamps / Contact）
 │   └── 404.astro
 ├── components/
 │   ├── CustomStyles.astro       # 颜色与字体变量（浅色/深色）
@@ -78,10 +81,14 @@ src/
 │       ├── packBurst.ts         # 像素爆开与重组
 │       ├── LightDisc.tsx        # 可翻面的光盘
 │       ├── DiscShelf.tsx        # 3D 唱片架与听感
+│       ├── PocketFriends.tsx    # 变形导航角色
+│       ├── StampAlbum.tsx       # 集邮册与首页邮票
+│       ├── LetterTicket.tsx     # 刮刮乐小票机
+│       ├── scratchFoil.ts       # 银箔擦除及掉落碎屑
 │       ├── CommandPalette.tsx   # 命令面板
 │       └── GlobalMotion.tsx     # Lenis + GSAP + 磁吸 + 进度条 + Toast + 滚动锁
 ├── utils/clipboard.ts
-└── assets/styles/               # tailwind.css、portfolio.css、objects.css 和 pocket.css
+└── assets/styles/               # tailwind.css、portfolio.css、objects.css、pocket.css、post.css 和 ticket.css
 ```
 
 > 仓库仍保留 AstroWind 原模板的部分未使用组件（`src/components/widgets/*`、`src/layouts/PageLayout.astro` 等），方便以后按需扩展（例如重新启用博客）；当前只构建首页与 404。
@@ -93,6 +100,7 @@ src/
 - `site:open-command`：打开命令面板
 - `site:scroll`（detail 为区块 id）：平滑滚动到指定区块
 - `site:open-project` / `site:open-note`（detail 为 id）：打开对应弹窗
+- `site:stamp`（detail 为邮票 id）：把集邮册选择同步到首页
 - `site:toggle-theme`：切换主题
 - `site:lock` / `site:unlock`（detail 为持锁方 key）：弹窗、命令面板共享的滚动锁
 - `site:toast`（detail 为文字）：显示全局轻提示

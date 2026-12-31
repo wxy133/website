@@ -7,18 +7,29 @@ export const site = {
     '我喜欢带着相机乱走。出门前不挑目的地，到了路口，就往光线好看的那一边拐。翻开相册，里面最多的是窗户、影子，还有半截路牌。',
     '这些东西有时也会跑进网页里。比如傍晚的天色，适合拿来画一张封面；拆开一包零食的那声脆响，让我想试试在屏幕上撕开一个卡包。',
   ],
-  invitation: '最近拍到了什么喜欢的画面？我很想听听照片背后的故事。只打个招呼也很好。',
+  invitation: '最近拍到了什么喜欢的画面？我很想听听照片背后的故事。不知道从哪儿写起，就刮开一张小票吧。',
   // 只填写本人的主页地址；没有配置时不显示社交栏。
   socials: [] as { label: string; href: string }[],
 };
 
+// 刮开小票后，也可以把这一句带到邮件主题里。
+export const letterTopics = [
+  '最近一次绕远路，看见了什么？',
+  '你会把哪首歌留给黄昏？',
+  '相册里，哪张照片你舍不得删？',
+  '今天，什么小事让你笑了？',
+  '如果寄一张明信片，你会画什么？',
+  '你最想留住哪一种声音？',
+];
+
 export const sections = [
-  { id: 'hero', label: '首页', hint: 'Home', keywords: '回到顶部 主页' },
-  { id: 'about', label: '关于我', hint: 'About', keywords: '近况 最近 介绍 在读 摄影 挂单架 旋转衣架' },
+  { id: 'hero', label: '首页', hint: 'Home', keywords: '回到顶部 主页 手绘 涂鸦' },
+  { id: 'about', label: '关于我', hint: 'About', keywords: '导航 小伙伴 近况 最近 介绍 在读 摄影 挂单架 旋转衣架' },
   { id: 'work', label: '小作品', hint: 'Sketchbook', keywords: 'work 作品集 画册 文件夹 练习' },
   { id: 'notes', label: '随手记', hint: 'Pocket notes', keywords: '卡包 拆卡 抽卡 日记 随笔 文章' },
   { id: 'records', label: '唱片架', hint: 'On rotation', keywords: 'music cd 在听 音乐 专辑 光盘' },
-  { id: 'contact', label: '写信给我', hint: 'Contact', keywords: 'email 邮箱 联系我' },
+  { id: 'stamps', label: '集邮册', hint: 'Field post', keywords: '邮票 手绘 插画 散步 收集' },
+  { id: 'contact', label: '写信给我', hint: 'Contact', keywords: 'email 邮箱 联系我 刮刮乐 打印 小票 话题' },
 ];
 
 export interface Activity {

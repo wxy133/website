@@ -1,5 +1,5 @@
 ---
-import { site, sections } from '~/data/site';
+import { sections } from '~/data/site';
 import { getHomePermalink } from '~/utils/permalinks';
 
 const base = Astro.url.pathname === getHomePermalink() ? '' : getHomePermalink();
@@ -7,13 +7,6 @@ const base = Astro.url.pathname === getHomePermalink() ? '' : getHomePermalink()
 
 <header id="site-header" class="header-shell fixed inset-x-0 top-0 z-50">
   <div class="site-container flex items-center justify-between gap-3">
-    <a href={`${base}#top`} class="brand group inline-flex items-center gap-2.5" aria-label={`${site.owner} 首页`}>
-      <svg class="brand-star" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <path d="M16 1v30M3 8l26 16M29 8 3 24" stroke="currentColor" stroke-width="4"></path>
-      </svg>
-      <span class="font-heading font-bold uppercase">{site.owner}</span>
-    </a>
-
     <nav aria-label="主导航" class="hidden items-center gap-2 md:flex lg:gap-5">
       {
         sections
@@ -26,7 +19,7 @@ const base = Astro.url.pathname === getHomePermalink() ? '' : getHomePermalink()
       }
     </nav>
 
-    <div class="flex items-center gap-2 md:gap-3">
+    <div class="ml-auto flex items-center gap-2 md:gap-3">
       <button
         type="button"
         class="cmd-trigger"

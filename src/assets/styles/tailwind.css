@@ -7,6 +7,8 @@
 @import './portfolio.css';
 @import './objects.css';
 @import './pocket.css';
+@import './post.css';
+@import './ticket.css';
 
 @variant dark (&:where(.dark, .dark *));
 
@@ -324,20 +326,6 @@ html.lenis body {
 }
 .header-shell.is-scrolled .site-container {
   height: 72px;
-}
-.brand {
-  font-size: 23px;
-  line-height: 1;
-  letter-spacing: 0.065em;
-}
-.brand-star {
-  width: 30px;
-  height: 30px;
-  color: var(--site-highlight);
-  transition: transform 0.72s var(--ease-aster);
-}
-.brand:hover .brand-star {
-  transform: rotate(180deg);
 }
 @media (min-width: 768px) and (max-width: 935px) {
   .header-shell .site-container {
@@ -809,13 +797,6 @@ html.lenis body {
   .header-shell.is-scrolled .site-container {
     height: 68px;
   }
-  .brand {
-    font-size: 20px;
-  }
-  .brand-star {
-    width: 25px;
-    height: 25px;
-  }
   .cmd-trigger {
     width: 38px;
     justify-content: center;
@@ -1140,7 +1121,6 @@ html.lenis body {
   [data-magnetic] {
     transition: none;
   }
-  .brand:hover .brand-star,
   .icon-btn:hover svg,
   .hero-actions a:hover svg {
     transform: none;
